@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Bán Hàng v14</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; text-align: center; }
+        .btn-active:active { transform: scale(0.95); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-2 md:p-4 pb-24">
+
+    <div class="max-w-lg mx-auto bg-white p-4 rounded-2xl shadow-xl relative">
+        
+        <!-- HEADER -->
+        <div class="flex justify-between items-center mb-4 sticky top-0 bg-white z-20 py-2 border-b border-gray-100">
+            <h1 class="text-xl font-black text-gray-800 flex items-center gap-2">
+                🍔 BURGER MANAGER <span class="text-xs text-gray-400 font-normal">v14</span>
+            </h1>
+            <button id="reset-btn" class="text-xs text-red-500 hover:text-red-700 font-semibold px-2 py-1 rounded hover:bg-red-50 transition">
+                🗑️ Xóa nhập
+            </button>
+        </div>
+
+        <!-- INPUT SECTION (HARDCODED HTML - ĐẢM BẢO HIỆN 100%) -->
+        <div id="input-container" class="space-y-2 pb-4">
+            
+            <!-- NHÓM 1: NGUYÊN LIỆU CHÍNH -->
+            <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mt-4 mb-2 pl-1 border-b border-gray-200 pb-1">🍔 Nguyên Liệu Chính</h3>
+
+            <!-- Vỏ bánh -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Vỏ bánh</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Vỏ-bánh">−</button>
+                        <input type="number" id="item-nhan-Vỏ-bánh" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Vỏ-bánh">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Vỏ-bánh">−</button>
+                        <input type="number" id="item-tra-Vỏ-bánh" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Vỏ-bánh">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bò -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Bò</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Bò">−</button>
+                        <input type="number" id="item-nhan-Bò" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Bò">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Bò">−</button>
+                        <input type="number" id="item-tra-Bò" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Bò">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tôm -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Tôm</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Tôm">−</button>
+                        <input type="number" id="item-nhan-Tôm" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Tôm">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Tôm">−</button>
+                        <input type="number" id="item-tra-Tôm" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Tôm">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gà -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Gà</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Gà">−</button>
+                        <input type="number" id="item-nhan-Gà" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Gà">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Gà">−</button>
+                        <input type="number" id="item-tra-Gà" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Gà">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xúc xích -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Xúc xích</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Xúc-xích">−</button>
+                        <input type="number" id="item-nhan-Xúc-xích" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Xúc-xích">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Xúc-xích">−</button>
+                        <input type="number" id="item-tra-Xúc-xích" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Xúc-xích">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trứng -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Trứng</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Trứng">−</button>
+                        <input type="number" id="item-nhan-Trứng" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Trứng">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Trứng">−</button>
+                        <input type="number" id="item-tra-Trứng" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Trứng">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phô mai -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Phô mai</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Phô-mai">−</button>
+                        <input type="number" id="item-nhan-Phô-mai" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Phô-mai">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Phô-mai">−</button>
+                        <input type="number" id="item-tra-Phô-mai" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Phô-mai">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NHÓM 2: GIA VỊ & KHÁC -->
+            <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mt-4 mb-2 pl-1 border-b border-gray-200 pb-1">🧂 Gia Vị & Khác</h3>
+
+            <!-- Bơ -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Bơ</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Bơ">−</button>
+                        <input type="number" id="item-nhan-Bơ" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Bơ">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Bơ">−</button>
+                        <input type="number" id="item-tra-Bơ" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Bơ">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tương cà -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Tương cà</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Tương-cà">−</button>
+                        <input type="number" id="item-nhan-Tương-cà" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Tương-cà">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Tương-cà">−</button>
+                        <input type="number" id="item-tra-Tương-cà" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Tương-cà">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tương ớt -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Tương ớt</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Tương-ớt">−</button>
+                        <input type="number" id="item-nhan-Tương-ớt" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Tương-ớt">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Tương-ớt">−</button>
+                        <input type="number" id="item-tra-Tương-ớt" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Tương-ớt">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rau -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Rau</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Rau">−</button>
+                        <input type="number" id="item-nhan-Rau" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Rau">+</button>
+                    </div>
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Rau">−</button>
+                        <input type="number" id="item-tra-Rau" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-red-600 outline-none" placeholder="Trả">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-tra-Rau">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gas -->
+            <div class="flex justify-between items-center bg-white p-1 mb-2 border-b border-gray-50">
+                <label class="text-sm text-gray-800 font-bold w-1/3">Gas</label>
+                <div class="flex w-2/3 justify-end gap-2">
+                    <div class="control-wrapper flex items-center bg-gray-50 rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                        <button class="btn-minus w-8 h-10 text-gray-400 font-bold text-lg" data-target="item-nhan-Gas">−</button>
+                        <input type="number" id="item-nhan-Gas" class="quantity-input w-10 h-10 bg-transparent text-center font-bold text-sm text-blue-600 outline-none" placeholder="Nhận">
+                        <button class="btn-plus w-8 h-10 text-gray-400 font-bold text-lg" data-target="ite
